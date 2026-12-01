@@ -581,6 +581,78 @@
       font-weight: 700;
     }
 
+    /* Shopee Sponsor Banner */
+    .shopee-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(238, 77, 45, 0.14), rgba(249, 115, 22, 0.12));
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .shopee-info {
+      flex: 1 1 460px;
+    }
+
+    .shopee-info h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shopee-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(238, 77, 45, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fed7aa;
+    }
+
+    .shopee-info p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .btn-shopee {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ee4d2d 0%, #f97316 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(238, 77, 45, 0.34);
+      transition: transform 0.15s, opacity 0.15s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-shopee:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .dl-sponsor-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: -2px;
+      margin-bottom: 10px;
+    }
+
     /* Footer */
     .footer {
       margin-top: 64px;
@@ -665,6 +737,7 @@
           Xem tất cả bản cài Win &amp; Mac
         </a>
       </div>
+      <p class="dl-sponsor-note">💡 DIPRecover miễn phí 100% — khi bấm tải có thể mở kèm trang đối tác Shopee để duy trì dự án.</p>
       <p class="hero-note">
         🛡️ Kiểm định sạch <strong>0/68 Antivirus</strong> trên VirusTotal · Không quảng cáo · Chạy hoàn toàn trên máy cá nhân.
       </p>
@@ -730,6 +803,21 @@
             Tương thích Apple Silicon (M1/M2/M3/M4) và Mac Intel. Tích hợp sẵn công cụ mở khóa Gatekeeper.
           </p>
         </div>
+      </div>
+
+      <div class="shopee-banner">
+        <div class="shopee-info">
+          <h3>
+            🛒 Ủng hộ DIPRecover miễn phí · Thẻ nhớ, Đầu đọc thẻ &amp; SSD giá tốt trên Shopee
+            <span class="shopee-badge">Đối tác Shopee</span>
+          </h3>
+          <p>
+            Săn deal Thẻ nhớ SD/CFexpress, Đầu đọc thẻ, SSD gắn ngoài &amp; phụ kiện máy ảnh chính hãng — mỗi lượt mở và mua sắm qua link giúp DIPRecover duy trì phát triển hoàn toàn miễn phí.
+          </p>
+        </div>
+        <a class="btn-shopee" id="shopeeBannerBtn" href="https://s.shopee.vn/907CUfetCw" target="_blank" rel="noopener noreferrer">
+          🔥 Xem deal phụ kiện trên Shopee
+        </a>
       </div>
 
       <div class="trust-banner">
@@ -1015,6 +1103,59 @@
         // Giữ nguyên giá trị mặc định nếu gặp giới hạn rate-limit GitHub API
       }
     })();
+
+    const SHOPEE_AFFILIATE_LINKS = [
+      "https://s.shopee.vn/907CUfetCw",
+      "https://s.shopee.vn/9zzjgXkJN5",
+      "https://s.shopee.vn/7pvF6b8SOt",
+      "https://s.shopee.vn/1qe1xgkl3F",
+      "https://s.shopee.vn/7KyyVq7hE5",
+      "https://s.shopee.vn/5qAAj6dOuB",
+      "https://s.shopee.vn/4Ven8gL7Vk",
+      "https://s.shopee.vn/1LhlMuaugu",
+      "https://s.shopee.vn/5fqkXTq51U",
+      "https://s.shopee.vn/5qAAjmpRgX",
+      "https://s.shopee.vn/5LDu8rrLhS",
+      "https://s.shopee.vn/5VXKLAqiMV",
+      "https://s.shopee.vn/6L6RKhnXfg",
+      "https://s.shopee.vn/LpEBlMauz",
+      "https://s.shopee.vn/BVnzSNEFy",
+      "https://s.shopee.vn/1CNn9Nrax",
+      "https://s.shopee.vn/AKca68kWcy",
+    ];
+
+    function pickRandomShopeeLink() {
+      let idx = Math.floor(Math.random() * SHOPEE_AFFILIATE_LINKS.length);
+      try {
+        const raw = sessionStorage.getItem("dr_last_aff_idx");
+        const lastIdx = raw === null ? -1 : Number(raw);
+        if (SHOPEE_AFFILIATE_LINKS.length > 1 && idx === lastIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (SHOPEE_AFFILIATE_LINKS.length - 1))) % SHOPEE_AFFILIATE_LINKS.length;
+        }
+        sessionStorage.setItem("dr_last_aff_idx", String(idx));
+      } catch (_) {}
+      return SHOPEE_AFFILIATE_LINKS[idx];
+    }
+
+    const shopeeBannerBtn = document.getElementById("shopeeBannerBtn");
+    if (shopeeBannerBtn) {
+      shopeeBannerBtn.href = pickRandomShopeeLink();
+      shopeeBannerBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          shopeeBannerBtn.href = pickRandomShopeeLink();
+        }, 100);
+      });
+    }
+
+    document.querySelectorAll("#hero-primary-btn, .dl-btn").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+          try {
+            window.open(pickRandomShopeeLink(), "_blank", "noopener,noreferrer");
+          } catch (_) {}
+        }
+      });
+    });
   </script>
 </body>
 </html>
