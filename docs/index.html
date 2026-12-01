@@ -744,7 +744,7 @@
 
       <div class="stats-strip">
         <div class="stat-item">
-          <div class="stat-val green" id="stat-total-dl">129+</div>
+          <div class="stat-val green" id="stat-total-dl">129</div>
           <div class="stat-lbl">Tổng lượt tải</div>
         </div>
         <div class="stat-item">
@@ -777,7 +777,7 @@
           <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.3.0.exe</div>
           <div class="dl-meta">
             <span id="win-size">69.5 MB · Bộ cài Inno Setup 6</span>
-            <span>Lượt tải: <strong id="win-dl">32</strong></span>
+            <span>Lượt tải: <strong id="win-dl">91</strong></span>
           </div>
           <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.3.0.exe" class="dl-btn">
             ⬇️ Tải bộ cài Windows
@@ -1053,55 +1053,101 @@
       }
     })();
 
-    (async function syncGitHubStats() {
-      try {
-        const res = await fetch("https://api.github.com/repos/hoangdiep99/DIPRecover/releases?per_page=10");
-        if (!res.ok) return;
-        const releases = await res.json();
-        if (!Array.isArray(releases) || releases.length === 0) return;
+    (function initGitHubStats() {
+      const CACHE_KEY = "diprecover_gh_stats_v1";
+      const CACHE_TTL_MS = 4 * 60 * 1000; // Cache 4 phút tránh giới hạn 60 req/h của GitHub
+      const isMac = (navigator.userAgent || "").toLowerCase().includes("mac os") ||
+                    (navigator.platform || "").toLowerCase().includes("mac");
+      const heroBtn = document.getElementById("hero-primary-btn");
 
-        let totalDownloads = 0;
-        releases.forEach(rel => {
-          (rel.assets || []).forEach(a => {
-            totalDownloads += (a.download_count || 0);
-          });
-        });
-
-        const latest = releases[0];
-        const tag = latest.tag_name || "v4.3.0";
+      function applyStats(data) {
+        if (!data) return;
+        const tag = data.tag || "v4.3.0";
         document.getElementById("stat-version").textContent = tag;
         document.getElementById("hero-version-pill").textContent = `Phiên bản mới nhất ${tag} · Miễn phí 100%`;
 
-        if (totalDownloads > 0) {
-          document.getElementById("stat-total-dl").textContent = totalDownloads.toLocaleString("vi-VN");
+        if (typeof data.totalDownloads === "number" && data.totalDownloads > 0) {
+          document.getElementById("stat-total-dl").textContent = data.totalDownloads.toLocaleString("vi-VN");
+        }
+        if (typeof data.winDownloads === "number" && data.winDownloads > 0) {
+          document.getElementById("win-dl").textContent = data.winDownloads.toLocaleString("vi-VN");
+        }
+        if (typeof data.macDownloads === "number" && data.macDownloads > 0) {
+          document.getElementById("mac-dl").textContent = data.macDownloads.toLocaleString("vi-VN");
         }
 
-        const winAsset = (latest.assets || []).find(a => a.name.toLowerCase().endsWith(".exe"));
-        const macAsset = (latest.assets || []).find(a => a.name.toLowerCase().endsWith(".dmg"));
-
-        const isMac = (navigator.userAgent || "").toLowerCase().includes("mac os");
-        const heroBtn = document.getElementById("hero-primary-btn");
-
-        if (winAsset) {
-          const mb = (winAsset.size / (1024 * 1024)).toFixed(1);
-          document.getElementById("win-filename").textContent = winAsset.name;
-          document.getElementById("win-size").textContent = `${mb} MB · Bộ cài Inno Setup 6`;
-          document.getElementById("win-dl").textContent = (winAsset.download_count || 0).toLocaleString("vi-VN");
-          document.getElementById("win-dl-btn").href = winAsset.browser_download_url;
-          if (!isMac) heroBtn.href = winAsset.browser_download_url;
+        if (data.winName && data.winUrl) {
+          document.getElementById("win-filename").textContent = data.winName;
+          document.getElementById("win-size").textContent = `${data.winMB} MB · Bộ cài Inno Setup 6`;
+          document.getElementById("win-dl-btn").href = data.winUrl;
+          if (!isMac) heroBtn.href = data.winUrl;
         }
-
-        if (macAsset) {
-          const mb = (macAsset.size / (1024 * 1024)).toFixed(1);
-          document.getElementById("mac-filename").textContent = macAsset.name;
-          document.getElementById("mac-size").textContent = `${mb} MB · Bộ cài kéo-thả .DMG`;
-          document.getElementById("mac-dl").textContent = (macAsset.download_count || 0).toLocaleString("vi-VN");
-          document.getElementById("mac-dl-btn").href = macAsset.browser_download_url;
-          if (isMac) heroBtn.href = macAsset.browser_download_url;
+        if (data.macName && data.macUrl) {
+          document.getElementById("mac-filename").textContent = data.macName;
+          document.getElementById("mac-size").textContent = `${data.macMB} MB · Bộ cài kéo-thả .DMG`;
+          document.getElementById("mac-dl-btn").href = data.macUrl;
+          if (isMac) heroBtn.href = data.macUrl;
         }
-      } catch (err) {
-        // Giữ nguyên giá trị mặc định nếu gặp giới hạn rate-limit GitHub API
       }
+
+      let cached = null;
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          cached = JSON.parse(raw);
+          applyStats(cached);
+        }
+      } catch (_) {}
+
+      if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+        return;
+      }
+
+      fetch("https://api.github.com/repos/hoangdiep99/DIPRecover/releases?per_page=20")
+        .then(res => (res.ok ? res.json() : null))
+        .then(releases => {
+          if (!Array.isArray(releases) || releases.length === 0) return;
+
+          let totalDownloads = 0;
+          let winDownloads = 0;
+          let macDownloads = 0;
+
+          releases.forEach(rel => {
+            (rel.assets || []).forEach(a => {
+              const cnt = a.download_count || 0;
+              const nameLow = (a.name || "").toLowerCase();
+              totalDownloads += cnt;
+              if (nameLow.endsWith(".exe")) winDownloads += cnt;
+              else if (nameLow.endsWith(".dmg")) macDownloads += cnt;
+            });
+          });
+
+          const latest = releases[0];
+          const winAsset = (latest.assets || []).find(a => (a.name || "").toLowerCase().endsWith(".exe"));
+          const macAsset = (latest.assets || []).find(a => (a.name || "").toLowerCase().endsWith(".dmg"));
+
+          const fresh = {
+            ts: Date.now(),
+            tag: latest.tag_name || "v4.3.0",
+            totalDownloads,
+            winDownloads,
+            macDownloads,
+            winName: winAsset ? winAsset.name : null,
+            winMB: winAsset ? (winAsset.size / (1024 * 1024)).toFixed(1) : null,
+            winUrl: winAsset ? winAsset.browser_download_url : null,
+            macName: macAsset ? macAsset.name : null,
+            macMB: macAsset ? (macAsset.size / (1024 * 1024)).toFixed(1) : null,
+            macUrl: macAsset ? macAsset.browser_download_url : null,
+          };
+
+          applyStats(fresh);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+          } catch (_) {}
+        })
+        .catch(() => {
+          // Giữ nguyên dữ liệu cache hoặc giá trị mặc định nếu gặp giới hạn rate-limit GitHub API
+        });
     })();
 
     const SHOPEE_AFFILIATE_LINKS = [
