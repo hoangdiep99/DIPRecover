@@ -28,13 +28,13 @@
     </td>
     <td align="center" width="50%" valign="top">
       <h3>🍎 Bản Cài Đặt macOS</h3>
-      <p><b>Apple Silicon (M1-M4) & Intel</b> • Bộ Cài Kéo-Thả .DMG</p>
-      <a href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-macOS-v4.0.0.dmg">
-        <img src="https://img.shields.io/badge/TẢI_BỘ_CÀI_MACOS-87.6_MB-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Tải Bộ Cài macOS" />
+      <p><b>Apple Silicon (M1–M4) &amp; Intel</b> • Bộ Cài Kéo-Thả .DMG</p>
+      <a href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-macOS-arm64.dmg">
+        <img src="https://img.shields.io/badge/TẢI_MAC_M1--M4_(ARM64)-v4.4.0-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Tải Mac Apple Silicon" />
       </a>
       <br/><br/>
-      <a href="https://github.com/hoangdiep99/DIPRecover/releases/latest">
-        <img src="https://img.shields.io/github/downloads/hoangdiep99/DIPRecover/total?style=for-the-badge&logo=apple&logoColor=white&label=L%C6%B0%E1%BB%A3t%20T%E1%BA%A3i%20macOS&color=111827" alt="Lượt tải macOS" />
+      <a href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-macOS-x86_64.dmg">
+        <img src="https://img.shields.io/badge/TẢI_MAC_INTEL_(x86__64)-v4.4.0-374151?style=for-the-badge&logo=apple&logoColor=white" alt="Tải Mac Intel" />
       </a>
     </td>
   </tr>

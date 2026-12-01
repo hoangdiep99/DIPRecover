@@ -20,4 +20,5 @@ Phiên bản **v4.4.0** tập trung hoàn thiện trải nghiệm người dùng
 
 ### 📦 Tệp Cài Đặt Chính Thức:
 - **Windows 10 / 11 (64-bit)**: `DIPRecover-Setup-v4.4.0.exe` (Bộ cài Inno Setup 6 Dark Mode Tiếng Việt, hỗ trợ tự nâng cấp ngầm)
-- **macOS (Apple Silicon M1–M4 & Intel)**: `DIPRecover-macOS-v4.0.0.dmg`
+- **macOS Apple Silicon (M1–M4)**: `DIPRecover-macOS-arm64.dmg` (v4.4.0, hỗ trợ tự kiểm tra cập nhật & mở bộ cài nhanh)
+- **macOS Intel (x86_64)**: `DIPRecover-macOS-x86_64.dmg` (v4.4.0)
