@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIPRecover Pro — Khôi phục Ảnh RAW & Phục chế Video 4K chuyên sâu (Windows & macOS)</title>
+  <meta name="description" content="Phần mềm chuyên dụng khôi phục Ảnh, tệp RAW máy ảnh (Nikon NEF, Sony ARW, Canon CR3/CR2, Fujifilm RAF, DJI/GoPro) và phục chế Video MP4/MOV hỏng header cho Windows và macOS. An toàn 100% Read-Only." />
+  <meta property="og:title" content="DIPRecover Pro — Khôi phục Ảnh RAW & Phục chế Video 4K" />
+  <meta property="og:description" content="Giải pháp cứu dữ liệu thẻ nhớ máy ảnh, Flycam, ổ cứng và sửa lỗi video MP4/MOV mất moov atom. Miễn phí 100%, hỗ trợ Windows & macOS." />
+  <meta property="og:image" content="https://hoangdiep99.github.io/DIPRecover/assets/hero_storage.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg-top: #090e1c;
+      --bg-bottom: #050811;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-hover: rgba(20, 31, 56, 0.88);
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --grad: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      --grad-cyan: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --green: #34d399;
+      --sky: #38bdf8;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 84% 12%, rgba(99, 102, 241, 0.18) 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 22px 68px;
+    }
+
+    /* Top Nav */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a { transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-support {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe !important;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+
+    .nav-support:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(125, 211, 252, 0.65);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 44px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .grad-text {
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.34);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(14, 165, 233, 0.48);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 26px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 14px 26px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-item { text-align: center; min-width: 96px; }
+    .stat-val { font-size: 20px; font-weight: 800; color: #fff; }
+    .stat-val.green { color: var(--green); }
+    .stat-val.sky { color: var(--sky); }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    /* Section */
+    .section { margin-top: 72px; }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); font-size: 15px; }
+
+    /* Download Cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .dl-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .dl-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.35); }
+
+    .dl-card.recommended {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 16px 40px rgba(14, 165, 233, 0.16);
+    }
+
+    .rec-badge {
+      display: none;
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+    }
+
+    .dl-card.recommended .rec-badge { display: inline-block; }
+
+    .dl-title {
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dl-file {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      color: var(--sky);
+      word-break: break-all;
+    }
+
+    .dl-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dl-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .dl-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .dl-card.recommended .dl-btn {
+      background: var(--grad);
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.32);
+    }
+
+    .dl-subnote {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Trust Strip */
+    .trust-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(14, 165, 233, 0.08) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .trust-text strong {
+      display: block;
+      font-size: 15px;
+      color: #ecfdf5;
+      margin-bottom: 3px;
+    }
+    .trust-text span { font-size: 13px; color: #a7f3d0; }
+
+    .trust-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-trust {
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #d1fae5;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-trust:hover { background: rgba(16, 185, 129, 0.28); }
+
+    /* Showcase Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: zoom-in;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shot-body { padding: 14px 18px; }
+    .shot-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: #f8fafc; }
+    .shot-body p { font-size: 13px; color: var(--muted); }
+
+    /* RAW Formats Badges */
+    .formats-wrap {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .fmt-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #e2e8f0;
+    }
+    .fmt-chip.amber { border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+    .fmt-chip.orange { border-color: rgba(249, 115, 22, 0.4); color: #fdba74; }
+    .fmt-chip.purple { border-color: rgba(139, 92, 246, 0.4); color: #ddd6fe; }
+    .fmt-chip.emerald { border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .fmt-chip.sky { border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .fmt-chip.pink { border-color: rgba(236, 72, 153, 0.4); color: #fbcfe8; }
+
+    /* Features Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .feat-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .feat-icon { font-size: 24px; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+    .feat-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Guide Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    .guide-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+
+    .guide-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .guide-card code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .callout-box {
+      margin-top: 20px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: #fde68a;
+    }
+
+    .callout-box strong { color: #fef3c7; }
+
+    /* Support & Donate Box */
+    .support-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .support-card h3 { font-size: 17px; font-weight: 700; }
+    .support-card p { font-size: 13.5px; color: var(--muted); }
+
+    .btn-fb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #1877f2;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      transition: filter 0.15s;
+    }
+    .btn-fb:hover { filter: brightness(1.1); }
+
+    .donate-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .donate-qr {
+      width: 112px;
+      height: 112px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(251, 191, 36, 0.4);
+      cursor: zoom-in;
+      background: #fff;
+    }
+
+    .bank-info {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .bank-info code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer a { color: #cbd5e1; }
+    .footer a:hover { color: #fff; }
+
+    /* Zoom Lightbox Modal */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 7, 18, 0.9);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .zoom-modal.open { display: flex; }
+    .zoom-modal img {
+      max-width: min(1100px, 95vw);
+      max-height: 90vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 640px) {
+      .nav { margin-bottom: 36px; }
+      .stats-strip { width: 100%; gap: 16px; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Nav -->
+    <nav class="nav">
+      <a href="#" class="nav-brand">
+        <img src="assets/icon.png" alt="DIPRecover Icon" />
+        <span>DIPRecover Pro</span>
+      </a>
+      <div class="nav-links">
+        <a href="#download">Tải về</a>
+        <a href="#showcase">Giao diện</a>
+        <a href="#features">Tính năng</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="https://github.com/hoangdiep99/DIPRecover/releases" target="_blank" rel="noopener">Phiên bản</a>
+        <a href="https://www.facebook.com/HoangdiepLN" target="_blank" rel="noopener" class="nav-support">💬 Liên hệ hỗ trợ</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-pill">
+        <span class="hero-dot"></span>
+        <span id="hero-version-pill">Phiên bản mới nhất v4.3.0 · Miễn phí 100%</span>
+      </div>
+      <h1>
+        Khôi phục <span class="grad-text">Ảnh RAW &amp; Phục chế Video 4K</span> chuyên sâu
+      </h1>
+      <p class="hero-sub">
+        Giải pháp cứu dữ liệu thẻ nhớ máy ảnh, Flycam, ổ cứng và sửa lỗi Video MP4/MOV mất <code>moov atom</code>.
+        Sử dụng lõi quét <strong>Hybrid FS + NumPy SIMD</strong> cực nhanh và an toàn tuyệt đối <strong>100% Read-Only</strong>.
+      </p>
+      <div class="hero-actions">
+        <a id="hero-primary-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.3.0.exe" class="btn-primary">
+          ⬇️ Tải bộ cài DIPRecover cho Windows
+        </a>
+        <a href="#download" class="btn-ghost">
+          Xem tất cả bản cài Win &amp; Mac
+        </a>
+      </div>
+      <p class="hero-note">
+        🛡️ Kiểm định sạch <strong>0/68 Antivirus</strong> trên VirusTotal · Không quảng cáo · Chạy hoàn toàn trên máy cá nhân.
+      </p>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-val green" id="stat-total-dl">129+</div>
+          <div class="stat-lbl">Tổng lượt tải</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val sky" id="stat-version">v4.3.0</div>
+          <div class="stat-lbl">Phiên bản hiện tại</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">Win &amp; Mac</div>
+          <div class="stat-lbl">Hỗ trợ đa nền tảng</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val green">0 / 68</div>
+          <div class="stat-lbl">VirusTotal Clean</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="section-head">
+        <h2>Chọn bản cài đặt phù hợp với máy của bạn</h2>
+        <p>Đóng gói độc lập 100% — Không cần cài thêm Python hay thư viện phụ · Tải trực tiếp từ GitHub Releases</p>
+      </div>
+
+      <div class="dl-grid">
+        <!-- Windows Card -->
+        <div class="dl-card" id="card-win">
+          <span class="rec-badge">Khuyên dùng cho máy bạn</span>
+          <div class="dl-title">🪟 Windows 10 / 11 (64-bit)</div>
+          <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.3.0.exe</div>
+          <div class="dl-meta">
+            <span id="win-size">69.5 MB · Bộ cài Inno Setup 6</span>
+            <span>Lượt tải: <strong id="win-dl">32</strong></span>
+          </div>
+          <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.3.0.exe" class="dl-btn">
+            ⬇️ Tải bộ cài Windows
+          </a>
+          <p class="dl-subnote">
+            Tự động nâng quyền Admin (UAC) để truy cập trực tiếp Sector thô &amp; thẻ nhớ máy ảnh.
+          </p>
+        </div>
+
+        <!-- macOS Card -->
+        <div class="dl-card" id="card-mac">
+          <span class="rec-badge">Khuyên dùng cho máy bạn</span>
+          <div class="dl-title">🍎 macOS (M1–M4 &amp; Intel)</div>
+          <div class="dl-file" id="mac-filename">DIPRecover-macOS-v4.0.0.dmg</div>
+          <div class="dl-meta">
+            <span id="mac-size">87.6 MB · Bộ cài kéo-thả .DMG</span>
+            <span>Lượt tải: <strong id="mac-dl">38</strong></span>
+          </div>
+          <a id="mac-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-macOS-v4.0.0.dmg" class="dl-btn">
+            ⬇️ Tải bản macOS (.DMG)
+          </a>
+          <p class="dl-subnote">
+            Tương thích Apple Silicon (M1/M2/M3/M4) và Mac Intel. Tích hợp sẵn công cụ mở khóa Gatekeeper.
+          </p>
+        </div>
+      </div>
+
+      <div class="trust-banner">
+        <div class="trust-text">
+          <strong>🛡️ Chứng nhận an toàn tuyệt đối VirusTotal (0/68 Security Vendors)</strong>
+          <span>Microsoft Defender, Kaspersky, BitDefender, Bkav Pro, ESET... xác nhận sạch 100%, không chứa mã độc hay adware.</span>
+        </div>
+        <div class="trust-actions">
+          <button type="button" class="btn-trust" onclick="openZoom('assets/virustotal_proof.jpg')">
+            🔍 Xem ảnh kết quả VirusTotal
+          </button>
+          <a href="https://www.virustotal.com/gui/file/c0bc5ccc8beffe875c22f3c52c6f9b919d8d06c655a0e39e67e883f4018f3e1f?nocache=1" target="_blank" rel="noopener" class="btn-trust">
+            🌐 Kiểm tra trực tuyến
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section id="showcase" class="section">
+      <div class="section-head">
+        <h2>Giao diện trực quan chuẩn Dark Studio</h2>
+        <p>Bấm vào từng ảnh để xem phóng to sắc nét</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openZoom('assets/hero_storage.png')">
+          <img src="assets/hero_storage.png" alt="Quản lý ổ đĩa vật lý và thẻ nhớ" loading="lazy" />
+          <div class="shot-body">
+            <h3>1. Quản lý Ổ cứng &amp; Thẻ nhớ Camera</h3>
+            <p>Phân tích nhanh exFAT, FAT32, NTFS cùng 4 chế độ quét chuyên sâu Hybrid + SIMD.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openZoom('assets/scan_grid.png')">
+          <img src="assets/scan_grid.png" alt="Duyệt lưới ảnh Lightroom và Bản đồ Sector" loading="lazy" />
+          <div class="shot-body">
+            <h3>2. Lưới xem trước RAW &amp; Bản đồ Sector</h3>
+            <p>Xem trước ảnh RAW ngay khi đang quét, theo dõi 240 ô Sector và kiểm tra độ nguyên vẹn.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openZoom('assets/video_repair.png')">
+          <img src="assets/video_repair.png" alt="Phòng Lab sửa lỗi Video MP4 MOV" loading="lazy" />
+          <div class="shot-body">
+            <h3>3. Phòng Lab phục chế Video MP4 / MOV</h3>
+            <p>Tái tạo cấu trúc <code>moov atom</code> cho video 4K bị sập nguồn bằng 1 video mẫu cùng máy.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="formats-wrap">
+        <span class="fmt-chip amber">Nikon .NEF / .NRW</span>
+        <span class="fmt-chip orange">Sony .ARW / .SR2</span>
+        <span class="fmt-chip purple">Canon .CR3 / .CR2</span>
+        <span class="fmt-chip emerald">Fujifilm .RAF</span>
+        <span class="fmt-chip sky">Pana .RW2 / Oly .ORF</span>
+        <span class="fmt-chip sky">iPhone .HEIC / .DNG</span>
+        <span class="fmt-chip pink">4K .MP4 / .MOV / .MKV</span>
+        <span class="fmt-chip">SD / SDXC / CFexpress / XQD / MicroSD</span>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2>Tại sao nên dùng DIPRecover Pro?</h2>
+        <p>Tối ưu chuyên biệt cho nhiếp ảnh gia, nhà làm phim và kỹ thuật viên cứu dữ liệu</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon">⚡</div>
+          <h3>Lõi Hybrid + NumPy SIMD 8MB</h3>
+          <p>Kết hợp đọc bảng thư mục hệ thống tệp gốc (exFAT, FAT32, NTFS) với vector SIMD tốc độ cao để tìm lại tệp ngay cả khi thẻ nhớ bị Format nhầm.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎯</div>
+          <h3>Chỉ quét Vùng trống (Bitmap)</h3>
+          <p>Đọc bảng Allocation Bitmap để bỏ qua hàng chục GB tệp đang sống trên thẻ nhớ, giúp tăng tốc độ quét lên gấp 2–4 lần.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📷</div>
+          <h3>Giải mã RAW &amp; Xem trước tức thì</h3>
+          <p>Tự động trích xuất JPEG nhúng bên trong tệp NEF, ARW, CR3, CR2, RAF... giúp bạn xem rõ ảnh gốc ngay trong lúc đang quét.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎬</div>
+          <h3>Phòng Lab sửa Video 4K hỏng</h3>
+          <p>Cứu sống video quay từ Sony, Canon, Nikon, DJI Flycam, GoPro bị tắt máy đột ngột làm mất đuôi <code>moov atom</code> bằng 1 file mẫu.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🗂️</div>
+          <h3>Tự chia thư mục theo Máy &amp; Ngày</h3>
+          <p>Không còn cảnh đổ đống hàng ngàn tệp vô danh như PhotoRec. DIPRecover giữ tên gốc và sắp xếp gọn gàng theo Đời máy / Ngày chụp.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🧱</div>
+          <h3>Bản đồ Sector &amp; Chống ghi đè</h3>
+          <p>Hiển thị trực tiếp 240 ô Sector theo thời gian thực và cảnh báo ngay nếu thư mục lưu kết quả nằm trùng trên ổ đĩa nguồn.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💾</div>
+          <h3>Lưu phiên (.nrs) &amp; Sao lưu thô</h3>
+          <p>Cho phép tạm dừng và lưu tiến độ quét ra tệp <code>.nrs</code> để tiếp tục sau, kèm công cụ Clone ổ đĩa Byte-to-byte bảo vệ thẻ nhớ yếu.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🩺</div>
+          <h3>Chẩn đoán Sức khỏe S.M.A.R.T.</h3>
+          <p>Kiểm tra nhanh tình trạng ổ cứng vật lý, nhiệt độ và số giờ hoạt động trước khi tiến hành cứu dữ liệu.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🛡️</div>
+          <h3>An toàn tuyệt đối 100% Read-Only</h3>
+          <p>Chỉ đọc dữ liệu một chiều từ thẻ nhớ và ổ đĩa nguồn, tuyệt đối không ghi sửa lên phân vùng đang cứu dữ liệu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & Support -->
+    <section id="guide" class="section">
+      <div class="section-head">
+        <h2>Hướng dẫn cài đặt &amp; sử dụng nhanh</h2>
+        <p>Thao tác đơn giản cho cả Windows và macOS</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🪟 Cài đặt trên Windows</h3>
+          <ul>
+            <li>1. Tải và mở <code>DIPRecover-Setup-v4.3.0.exe</code>.</li>
+            <li>2. Nếu hiện Windows SmartScreen, chọn <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+            <li>3. Nhấn <strong>Yes</strong> cấp quyền Admin (UAC) để phần mềm đọc được Sector thô của thẻ nhớ &amp; ổ đĩa.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>🍎 Cài đặt trên macOS</h3>
+          <ul>
+            <li>1. Mở file <code>.DMG</code>, kéo <strong>DIPRecover.app</strong> vào thư mục <strong>Applications</strong>.</li>
+            <li>2. Nếu macOS báo Gatekeeper chặn mở lần đầu, mở Terminal chạy: <code>xattr -cr /Applications/DIPRecover.app</code></li>
+            <li>3. Khi quét thẻ SD, bấm <strong>Mở quyền Admin</strong> ở góc trái dưới app để xác thực Touch ID / mật khẩu.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>🔄 Mẹo phục hồi tỷ lệ cao nhất</h3>
+          <ul>
+            <li>• Ngừng chụp/quay ngay khi phát hiện lỡ xóa hoặc format thẻ.</li>
+            <li>• Bật tùy chọn <strong>Chỉ quét Vùng Trống</strong> nếu thẻ vẫn còn các file sống khác.</li>
+            <li>• Nếu video cứu ra không mở được, chuyển sang tab <strong>Sửa lỗi Video MP4/MOV</strong> và nạp thêm 1 video mẫu quay cùng máy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-box">
+        <strong>⚠️ Nguyên tắc vàng khi cứu dữ liệu:</strong> Luôn chọn <strong>Thư mục lưu kết quả</strong> nằm trên một <strong>ổ đĩa khác</strong> với thẻ nhớ hoặc phân vùng đang quét (mặc định phần mềm xuất an toàn vào <code>Desktop/DIPRecover_KetQua</code>).
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card">
+          <div>
+            <h3>💬 Cần hỗ trợ cài đặt hoặc cứu dữ liệu khó?</h3>
+            <p style="margin-top: 6px;">
+              Liên hệ trực tiếp tác giả <strong>Hoàng Điệp</strong> qua Facebook hoặc Zalo <strong>0963533402</strong> để được hướng dẫn chi tiết.
+            </p>
+          </div>
+          <a href="https://www.facebook.com/HoangdiepLN" target="_blank" rel="noopener" class="btn-fb">
+            💬 Liên hệ hỗ trợ qua Facebook
+          </a>
+        </div>
+
+        <div class="support-card">
+          <div>
+            <h3>☕ Ủng hộ tác giả ly cà phê</h3>
+            <p style="margin-top: 4px;">Nếu phần mềm giúp bạn cứu được ảnh hoặc video kỷ niệm quý giá, bấm vào mã QR để phóng to nhé!</p>
+          </div>
+          <div class="donate-row">
+            <img src="assets/donate_qr.png" alt="Vietcombank QR Donate" class="donate-qr" onclick="openZoom('assets/donate_qr.png')" />
+            <div class="bank-info">
+              <div><strong>Ngân hàng:</strong> Vietcombank — CN Thái Nguyên</div>
+              <div><strong>Số tài khoản:</strong> <code>9963533402</code></div>
+              <div><strong>Chủ tài khoản:</strong> HOANG VAN DIEP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 DIPRecover Pro · Phát triển bởi Hoàng Điệp · 100% Read-Only</span>
+      <span>·</span>
+      <a href="https://github.com/hoangdiep99/DIPRecover/releases" target="_blank" rel="noopener">Tất cả bản phát hành (GitHub)</a>
+      <span>·</span>
+      <a href="https://www.facebook.com/HoangdiepLN" target="_blank" rel="noopener">Facebook Hỗ trợ</a>
+    </footer>
+  </div>
+
+  <!-- Zoom Lightbox Modal -->
+  <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <img id="zoomImg" src="" alt="Phóng to ảnh minh họa" />
+  </div>
+
+  <script>
+    function openZoom(src) {
+      const modal = document.getElementById("zoomModal");
+      const img = document.getElementById("zoomImg");
+      img.src = src;
+      modal.classList.add("open");
+    }
+
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeZoom();
+    });
+
+    (function detectPlatform() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const plat = (navigator.platform || "").toLowerCase();
+      const isMac = ua.includes("mac os") || plat.includes("mac");
+
+      const cardWin = document.getElementById("card-win");
+      const cardMac = document.getElementById("card-mac");
+      const heroBtn = document.getElementById("hero-primary-btn");
+
+      if (isMac) {
+        cardMac.classList.add("recommended");
+        heroBtn.href = "https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-macOS-v4.0.0.dmg";
+        heroBtn.textContent = "⬇️ Tải bản DIPRecover cho macOS";
+      } else {
+        cardWin.classList.add("recommended");
+      }
+    })();
+
+    (async function syncGitHubStats() {
+      try {
+        const res = await fetch("https://api.github.com/repos/hoangdiep99/DIPRecover/releases?per_page=10");
+        if (!res.ok) return;
+        const releases = await res.json();
+        if (!Array.isArray(releases) || releases.length === 0) return;
+
+        let totalDownloads = 0;
+        releases.forEach(rel => {
+          (rel.assets || []).forEach(a => {
+            totalDownloads += (a.download_count || 0);
+          });
+        });
+
+        const latest = releases[0];
+        const tag = latest.tag_name || "v4.3.0";
+        document.getElementById("stat-version").textContent = tag;
+        document.getElementById("hero-version-pill").textContent = `Phiên bản mới nhất ${tag} · Miễn phí 100%`;
+
+        if (totalDownloads > 0) {
+          document.getElementById("stat-total-dl").textContent = totalDownloads.toLocaleString("vi-VN");
+        }
+
+        const winAsset = (latest.assets || []).find(a => a.name.toLowerCase().endsWith(".exe"));
+        const macAsset = (latest.assets || []).find(a => a.name.toLowerCase().endsWith(".dmg"));
+
+        const isMac = (navigator.userAgent || "").toLowerCase().includes("mac os");
+        const heroBtn = document.getElementById("hero-primary-btn");
+
+        if (winAsset) {
+          const mb = (winAsset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById("win-filename").textContent = winAsset.name;
+          document.getElementById("win-size").textContent = `${mb} MB · Bộ cài Inno Setup 6`;
+          document.getElementById("win-dl").textContent = (winAsset.download_count || 0).toLocaleString("vi-VN");
+          document.getElementById("win-dl-btn").href = winAsset.browser_download_url;
+          if (!isMac) heroBtn.href = winAsset.browser_download_url;
+        }
+
+        if (macAsset) {
+          const mb = (macAsset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById("mac-filename").textContent = macAsset.name;
+          document.getElementById("mac-size").textContent = `${mb} MB · Bộ cài kéo-thả .DMG`;
+          document.getElementById("mac-dl").textContent = (macAsset.download_count || 0).toLocaleString("vi-VN");
+          document.getElementById("mac-dl-btn").href = macAsset.browser_download_url;
+          if (isMac) heroBtn.href = macAsset.browser_download_url;
+        }
+      } catch (err) {
+        // Giữ nguyên giá trị mặc định nếu gặp giới hạn rate-limit GitHub API
+      }
+    })();
+  </script>
+</body>
+</html>
