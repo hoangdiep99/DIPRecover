@@ -287,11 +287,12 @@
     .dl-card.recommended .rec-badge { display: inline-block; }
 
     .dl-title {
-      font-size: 19px;
+      font-size: 16.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      white-space: nowrap;
     }
 
     .dl-file {
@@ -963,7 +964,7 @@
         <div class="guide-card">
           <h3>🪟 Cài đặt trên Windows</h3>
           <ul>
-            <li>1. Tải và mở <code>DIPRecover-Setup-v4.3.0.exe</code>.</li>
+            <li>1. Tải và mở <code id="guide-win-file">DIPRecover-Setup-v4.4.0.exe</code>.</li>
             <li>2. Nếu hiện Windows SmartScreen, chọn <strong>More info</strong> → <strong>Run anyway</strong>.</li>
             <li>3. Nhấn <strong>Yes</strong> cấp quyền Admin (UAC) để phần mềm đọc được Sector thô của thẻ nhớ &amp; ổ đĩa.</li>
           </ul>
@@ -1071,7 +1072,7 @@
     })();
 
     (function initGitHubStats() {
-      const CACHE_KEY = "diprecover_gh_stats_v2";
+      const CACHE_KEY = "diprecover_gh_stats_v3";
       const CACHE_TTL_MS = 2 * 60 * 1000; // Cache 2 phút tránh giới hạn 60 req/h của GitHub
       const isMac = (navigator.userAgent || "").toLowerCase().includes("mac os") ||
                     (navigator.platform || "").toLowerCase().includes("mac");
@@ -1100,6 +1101,8 @@
           document.getElementById("win-filename").textContent = data.winName;
           document.getElementById("win-size").textContent = `${data.winMB} MB · Tự cập nhật 1 chạm`;
           document.getElementById("win-dl-btn").href = data.winUrl;
+          const gwf = document.getElementById("guide-win-file");
+          if (gwf) gwf.textContent = data.winName;
           if (!isMac) heroBtn.href = data.winUrl;
         }
         if (data.macArmName && data.macArmUrl) {
