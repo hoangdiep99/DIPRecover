@@ -721,7 +721,7 @@
     <header class="hero">
       <div class="hero-pill">
         <span class="hero-dot"></span>
-        <span id="hero-version-pill">Phiên bản mới nhất v4.4.0 · Miễn phí 100%</span>
+        <span id="hero-version-pill">Phiên bản mới nhất v4.5.0 · Miễn phí 100%</span>
       </div>
       <h1>
         Khôi phục <span class="grad-text">Ảnh RAW &amp; Phục chế Video 4K</span> chuyên sâu
@@ -731,7 +731,7 @@
         Sử dụng lõi quét <strong>Hybrid FS + NumPy SIMD</strong> cực nhanh và an toàn tuyệt đối <strong>100% Read-Only</strong>.
       </p>
       <div class="hero-actions">
-        <a id="hero-primary-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.4.0.exe" class="btn-primary">
+        <a id="hero-primary-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.0.exe" class="btn-primary">
           ⬇️ Tải bộ cài DIPRecover cho Windows
         </a>
         <a href="#download" class="btn-ghost">
@@ -745,11 +745,11 @@
 
       <div class="stats-strip">
         <div class="stat-item">
-          <div class="stat-val green" id="stat-total-dl">134</div>
+          <div class="stat-val green" id="stat-total-dl">162</div>
           <div class="stat-lbl">Tổng lượt tải</div>
         </div>
         <div class="stat-item">
-          <div class="stat-val sky" id="stat-version">v4.4.0</div>
+          <div class="stat-val sky" id="stat-version">v4.5.0</div>
           <div class="stat-lbl">Phiên bản hiện tại</div>
         </div>
         <div class="stat-item">
@@ -775,13 +775,16 @@
         <div class="dl-card" id="card-win">
           <span class="rec-badge">Khuyên dùng cho máy bạn</span>
           <div class="dl-title">🪟 Windows 10 / 11 (64-bit)</div>
-          <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.4.0.exe</div>
+          <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.5.0.exe</div>
           <div class="dl-meta">
-            <span id="win-size">72.6 MB · Tự cập nhật 1 chạm</span>
-            <span>Lượt tải: <strong id="win-dl">94</strong></span>
+            <span id="win-size">72.7 MB · Tự cập nhật 1 chạm</span>
+            <span>Lượt tải: <strong id="win-dl">112</strong></span>
           </div>
-          <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.4.0.exe" class="dl-btn">
+          <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.0.exe" class="dl-btn">
             ⬇️ Tải bộ cài Windows
+          </a>
+          <a id="win-portable-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Portable-Win64.zip" style="text-align:center;font-size:12px;color:var(--sky);font-weight:600;margin-top:-2px;">
+            📦 Hoặc tải bản Portable chạy từ USB (<span id="win-port-size">~106 MB</span> .ZIP)
           </a>
           <p class="dl-subnote">
             Tự động nâng quyền Admin (UAC) &amp; tự cập nhật bản mới 1 chạm.
@@ -942,8 +945,8 @@
         </div>
         <div class="feat-card">
           <div class="feat-icon">🩺</div>
-          <h3>Chẩn đoán Sức khỏe S.M.A.R.T.</h3>
-          <p>Kiểm tra nhanh tình trạng ổ cứng vật lý, nhiệt độ và số giờ hoạt động trước khi tiến hành cứu dữ liệu.</p>
+          <h3>S.M.A.R.T. Thật &amp; Kiểm tra MBR/GPT</h3>
+          <p>Đọc trực tiếp Nhiệt độ (°C), Số giờ chạy, % Hao mòn SSD và kiểm định CRC32 Bảng phân vùng + Soi Sector Hex (LBA) tức thì.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">🛡️</div>
@@ -1072,7 +1075,7 @@
     })();
 
     (function initGitHubStats() {
-      const CACHE_KEY = "diprecover_gh_stats_v3";
+      const CACHE_KEY = "diprecover_gh_stats_v4";
       const CACHE_TTL_MS = 2 * 60 * 1000; // Cache 2 phút tránh giới hạn 60 req/h của GitHub
       const isMac = (navigator.userAgent || "").toLowerCase().includes("mac os") ||
                     (navigator.platform || "").toLowerCase().includes("mac");
@@ -1080,7 +1083,7 @@
 
       function applyStats(data) {
         if (!data) return;
-        const tag = data.tag || "v4.4.0";
+        const tag = data.tag || "v4.5.0";
         document.getElementById("stat-version").textContent = tag;
         document.getElementById("hero-version-pill").textContent = `Phiên bản mới nhất ${tag} · Miễn phí 100%`;
 
@@ -1104,6 +1107,12 @@
           const gwf = document.getElementById("guide-win-file");
           if (gwf) gwf.textContent = data.winName;
           if (!isMac) heroBtn.href = data.winUrl;
+        }
+        if (data.winPortUrl) {
+          const pb = document.getElementById("win-portable-btn");
+          const ps = document.getElementById("win-port-size");
+          if (pb) pb.href = data.winPortUrl;
+          if (ps && data.winPortMB) ps.textContent = `${data.winPortMB} MB`;
         }
         if (data.macArmName && data.macArmUrl) {
           document.getElementById("mac-arm-filename").textContent = data.macArmName;
@@ -1146,7 +1155,7 @@
               const cnt = a.download_count || 0;
               const nameLow = (a.name || "").toLowerCase();
               totalDownloads += cnt;
-              if (nameLow.endsWith(".exe")) {
+              if (nameLow.endsWith(".exe") || (nameLow.endsWith(".zip") && nameLow.includes("win"))) {
                 winDownloads += cnt;
               } else if (nameLow.endsWith(".dmg")) {
                 if (nameLow.includes("x86_64") || nameLow.includes("intel")) {
@@ -1161,6 +1170,7 @@
           const latest = releases[0];
           const assets = latest.assets || [];
           const winAsset = assets.find(a => (a.name || "").toLowerCase().endsWith(".exe"));
+          const winPortAsset = assets.find(a => (a.name || "").toLowerCase().endsWith(".zip") && (a.name || "").toLowerCase().includes("portable"));
           const macArmAsset =
             assets.find(a => (a.name || "").toLowerCase().endsWith(".dmg") && (a.name || "").toLowerCase().includes("arm64")) ||
             assets.find(a => (a.name || "").toLowerCase().endsWith(".dmg") && !(a.name || "").toLowerCase().includes("x86_64"));
@@ -1170,7 +1180,7 @@
 
           const fresh = {
             ts: Date.now(),
-            tag: latest.tag_name || "v4.4.0",
+            tag: latest.tag_name || "v4.5.0",
             totalDownloads,
             winDownloads,
             macArmDownloads,
@@ -1178,6 +1188,8 @@
             winName: winAsset ? winAsset.name : null,
             winMB: winAsset ? (winAsset.size / (1024 * 1024)).toFixed(1) : null,
             winUrl: winAsset ? winAsset.browser_download_url : null,
+            winPortMB: winPortAsset ? (winPortAsset.size / (1024 * 1024)).toFixed(1) : null,
+            winPortUrl: winPortAsset ? winPortAsset.browser_download_url : null,
             macArmName: macArmAsset ? macArmAsset.name : null,
             macArmMB: macArmAsset ? (macArmAsset.size / (1024 * 1024)).toFixed(1) : null,
             macArmUrl: macArmAsset ? macArmAsset.browser_download_url : null,
@@ -1239,7 +1251,7 @@
       });
     }
 
-    document.querySelectorAll("#hero-primary-btn, .dl-btn").forEach((el) => {
+    document.querySelectorAll("#hero-primary-btn, .dl-btn, #win-portable-btn").forEach((el) => {
       el.addEventListener("click", (e) => {
         if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
           try {
