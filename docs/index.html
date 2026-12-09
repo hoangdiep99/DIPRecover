@@ -721,7 +721,7 @@
     <header class="hero">
       <div class="hero-pill">
         <span class="hero-dot"></span>
-        <span id="hero-version-pill">Phiên bản mới nhất v4.5.0 · Miễn phí 100%</span>
+        <span id="hero-version-pill">Phiên bản mới nhất v4.5.1 · Miễn phí 100%</span>
       </div>
       <h1>
         Khôi phục <span class="grad-text">Ảnh RAW &amp; Phục chế Video 4K</span> chuyên sâu
@@ -731,7 +731,7 @@
         Sử dụng lõi quét <strong>Hybrid FS + NumPy SIMD</strong> cực nhanh và an toàn tuyệt đối <strong>100% Read-Only</strong>.
       </p>
       <div class="hero-actions">
-        <a id="hero-primary-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.0.exe" class="btn-primary">
+        <a id="hero-primary-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.1.exe" class="btn-primary">
           ⬇️ Tải bộ cài DIPRecover cho Windows
         </a>
         <a href="#download" class="btn-ghost">
@@ -749,7 +749,7 @@
           <div class="stat-lbl">Tổng lượt tải</div>
         </div>
         <div class="stat-item">
-          <div class="stat-val sky" id="stat-version">v4.5.0</div>
+          <div class="stat-val sky" id="stat-version">v4.5.1</div>
           <div class="stat-lbl">Phiên bản hiện tại</div>
         </div>
         <div class="stat-item">
@@ -775,12 +775,12 @@
         <div class="dl-card" id="card-win">
           <span class="rec-badge">Khuyên dùng cho máy bạn</span>
           <div class="dl-title">🪟 Windows 10 / 11 (64-bit)</div>
-          <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.5.0.exe</div>
+          <div class="dl-file" id="win-filename">DIPRecover-Setup-v4.5.1.exe</div>
           <div class="dl-meta">
             <span id="win-size">72.7 MB · Tự cập nhật 1 chạm</span>
             <span>Lượt tải: <strong id="win-dl">112</strong></span>
           </div>
-          <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.0.exe" class="dl-btn">
+          <a id="win-dl-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Setup-v4.5.1.exe" class="dl-btn">
             ⬇️ Tải bộ cài Windows
           </a>
           <a id="win-portable-btn" href="https://github.com/hoangdiep99/DIPRecover/releases/latest/download/DIPRecover-Portable-Win64.zip" style="text-align:center;font-size:12px;color:var(--sky);font-weight:600;margin-top:-2px;">
@@ -967,7 +967,7 @@
         <div class="guide-card">
           <h3>🪟 Cài đặt trên Windows</h3>
           <ul>
-            <li>1. Tải và mở <code id="guide-win-file">DIPRecover-Setup-v4.4.0.exe</code>.</li>
+            <li>1. Tải và mở <code id="guide-win-file">DIPRecover-Setup-v4.5.1.exe</code>.</li>
             <li>2. Nếu hiện Windows SmartScreen, chọn <strong>More info</strong> → <strong>Run anyway</strong>.</li>
             <li>3. Nhấn <strong>Yes</strong> cấp quyền Admin (UAC) để phần mềm đọc được Sector thô của thẻ nhớ &amp; ổ đĩa.</li>
           </ul>
@@ -1083,7 +1083,7 @@
 
       function applyStats(data) {
         if (!data) return;
-        const tag = data.tag || "v4.5.0";
+        const tag = data.tag || "v4.5.1";
         document.getElementById("stat-version").textContent = tag;
         document.getElementById("hero-version-pill").textContent = `Phiên bản mới nhất ${tag} · Miễn phí 100%`;
 
@@ -1180,7 +1180,7 @@
 
           const fresh = {
             ts: Date.now(),
-            tag: latest.tag_name || "v4.5.0",
+            tag: latest.tag_name || "v4.5.1",
             totalDownloads,
             winDownloads,
             macArmDownloads,
