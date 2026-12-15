@@ -516,6 +516,91 @@
 
     .callout-box strong { color: #fef3c7; }
 
+    /* Recovery Rules Section */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card.rule-ok { border-top: 3px solid #10b981; }
+    .rule-card.rule-partial { border-top: 3px solid #f59e0b; }
+    .rule-card.rule-fail { border-top: 3px solid #ef4444; }
+
+    .rule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .rule-ok .rule-badge { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .rule-partial .rule-badge { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .rule-fail .rule-badge { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .rule-card h3 { font-size: 16.5px; font-weight: 800; color: #f8fafc; }
+
+    .rule-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .rule-card li strong { color: #e2e8f0; }
+
+    .rule-card code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .golden-rules-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.10), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px;
+      padding: 20px 24px;
+    }
+
+    .golden-rules-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .golden-rules-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .golden-rules-list li strong { color: #fde68a; }
+
     /* Support & Donate Box */
     .support-grid {
       margin-top: 24px;
@@ -711,6 +796,7 @@
         <a href="#download">Tải về</a>
         <a href="#showcase">Giao diện</a>
         <a href="#features">Tính năng</a>
+        <a href="#recovery-rules">Khả năng cứu</a>
         <a href="#guide">Hướng dẫn</a>
         <a href="https://github.com/hoangdiep99/DIPRecover/releases" target="_blank" rel="noopener">Phiên bản</a>
         <a href="https://www.facebook.com/HoangdiepLN" target="_blank" rel="noopener" class="nav-support">💬 Liên hệ hỗ trợ</a>
@@ -953,6 +1039,60 @@
           <h3>An toàn tuyệt đối 100% Read-Only</h3>
           <p>Chỉ đọc dữ liệu một chiều từ thẻ nhớ và ổ đĩa nguồn, tuyệt đối không ghi sửa lên phân vùng đang cứu dữ liệu.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Recovery Rules & Expectations -->
+    <section id="recovery-rules" class="section">
+      <div class="section-head">
+        <h2>Trường hợp nào cứu được &amp; không cứu được dữ liệu?</h2>
+        <p>Hiểu đúng bản chất lưu trữ để xử lý chuẩn xác ngay từ giây đầu tiên khi phát hiện mất ảnh / video</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card rule-ok">
+          <span class="rule-badge">🟢 Tỷ lệ cao 80% – 100%</span>
+          <h3>Các trường hợp cứu được</h3>
+          <ul>
+            <li>• <strong>Xóa nhầm khi chưa ghi đè:</strong> Bấm nhầm <code>Delete</code>, <code>Shift + Delete</code> hoặc dọn Thùng rác nhưng chưa chụp/chép dữ liệu mới lên.</li>
+            <li>• <strong>Rút nóng thẻ nhớ / báo RAW / ẩn DCIM:</strong> Cắm nhầm sang điện thoại rồi rút ngang làm hỏng Boot Sector hoặc ẩn file — dùng <strong>Smart Card Check → Show Files</strong> hoặc <strong>Vá Boot (.img)</strong> để lấy lại nguyên tên file &amp; thư mục.</li>
+            <li>• <strong>Quick Format nhầm:</strong> Format nhanh trên máy ảnh, Windows (<code>FAT32/exFAT/NTFS</code>), macOS (<code>HFS+/APFS không mã hóa</code>) hay <code>ext4</code> khi chưa chụp đè.</li>
+            <li>• <strong>Video sập nguồn mất đuôi:</strong> Máy ảnh/Flycam hết pin khiến tệp <code>.MP4/.MOV</code> không mở được → dùng tab <strong>Sửa Video</strong> kèm 1 video mẫu cùng máy.</li>
+            <li>• <strong>Thẻ chập chờn / có ít Bad Sector:</strong> Tạo bản sao <strong>Byte-to-byte (.raw + .map.json)</strong> 100% Read-Only rồi quét trên bản sao.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card rule-partial">
+          <span class="rule-badge">🟡 Hên xui theo từng tệp</span>
+          <h3>Chỉ cứu được một phần</h3>
+          <ul>
+            <li>• <strong>Đã lỡ chụp/chép thêm file mới:</strong> Phần dữ liệu mới ghi vào sẽ đè mất các tệp cũ nằm tại sector đó; vùng chưa bị đè vẫn cứu bình thường.</li>
+            <li>• <strong>Ảnh bị xám / cụt phần dưới:</strong> Dữ liệu giữa tệp bị khuyết hoặc ghi đè một phần. Dùng nút <strong>Soi ảnh xám/lỗi</strong> trong app để lọc ngay ảnh sạch 100%.</li>
+            <li>• <strong>Video 4K / RAW phân mảnh nặng khi mất bảng FAT:</strong> Thẻ quay xóa xen kẽ nhiều lần rồi format sạch bảng phân bổ khiến các đoạn video nằm rời rạc có thể bị giật hoặc thiếu khúc cuối.</li>
+            <li>• <strong>Thẻ nhớ nhiều Bad Sector:</strong> Tệp vướng cụm hỏng sẽ bị khuyết đoạn lỗi (có thể đọc lại nhiều lượt bằng tệp <code>.map.json</code> để vớt thêm).</li>
+          </ul>
+        </div>
+
+        <div class="rule-card rule-fail">
+          <span class="rule-badge">🔴 Bất khả kháng bằng phần mềm</span>
+          <h3>Không thể cứu bằng phần mềm</h3>
+          <ul>
+            <li>• <strong>Đã ghi đè hoàn toàn / Full Format:</strong> Chụp đầy lại toàn bộ thẻ mới sau khi xóa hoặc chạy <em>Full Format</em> (ghi số <code>0x00</code> lên toàn bộ thẻ) → dữ liệu cũ bị xóa vĩnh viễn.</li>
+            <li>• <strong>Ổ SSD hoặc thẻ kích hoạt lệnh TRIM / SD Erase:</strong> SSD (NVMe/SATA) chạy TRIM sau khi xóa, hoặc máy ảnh chạy <em>Low-level Format / Secure Erase</em> khiến chip nhớ xả trắng về toàn byte <code>00</code>.</li>
+            <li>• <strong>Bị mã hóa nhưng mất mật khẩu:</strong> <code>BitLocker</code> (Windows), <code>FileVault / Encrypted APFS</code> (macOS) hoặc bộ nhớ trong Android/iPhone sau khi Factory Reset.</li>
+            <li>• <strong>Hỏng phần cứng nặng:</strong> Thẻ gãy, chập nguồn, chết controller báo <code>0 MB / No Media</code>, hoặc ổ cơ kêu cạch cạch hỏng đầu đọc → cần phòng lab bóc chip (<strong>Chip-off / PC-3000</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="golden-rules-box">
+        <h3>🛡️ 4 Quy tắc vàng để KHÔNG biến ca cứu được thành mất trắng</h3>
+        <ul class="golden-rules-list">
+          <li>1. <strong>Ngưng chụp / ngưng ghi ngay lập tức</strong> khi phát hiện mất ảnh hoặc thẻ báo lỗi.</li>
+          <li>2. <strong>Tuyệt đối không Format lại</strong> và <strong>không chạy <code>chkdsk /f</code></strong> trực tiếp lên thẻ gốc.</li>
+          <li>3. <strong>Không lưu tệp khôi phục ngược lại chính thẻ nhớ/ổ đĩa</strong> đang quét cứu dữ liệu.</li>
+          <li>4. Luôn chạy <strong>Smart Card Check</strong> trước (100% Read-Only); nếu có bad sector hãy sao lưu <code>.raw</code> ngay.</li>
+        </ul>
       </div>
     </section>
 
