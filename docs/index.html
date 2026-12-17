@@ -1143,13 +1143,13 @@
       </div>
 
       <div class="formats-wrap">
-        <span class="fmt-chip amber">Nikon .NEF / .NRW</span>
-        <span class="fmt-chip orange">Sony .ARW / .SR2</span>
-        <span class="fmt-chip purple">Canon .CR3 / .CR2</span>
-        <span class="fmt-chip emerald">Fujifilm .RAF</span>
-        <span class="fmt-chip sky">Pana .RW2 / Oly .ORF</span>
-        <span class="fmt-chip sky">iPhone .HEIC / .DNG</span>
-        <span class="fmt-chip pink">4K .MP4 / .MOV / .MKV</span>
+        <span class="fmt-chip amber">Nikon .NEF / .NRW / .NEV</span>
+        <span class="fmt-chip orange">Sony .ARW / .SR2 / .MXF</span>
+        <span class="fmt-chip purple">Canon .CR3 / .CR2 / .CRM</span>
+        <span class="fmt-chip emerald">Fujifilm .RAF · Pentax .PEF</span>
+        <span class="fmt-chip sky">Pana .RW2 · Oly .ORF · Samsung .SRW</span>
+        <span class="fmt-chip sky">Sigma .X3F · Hassel .3FR · PhaseOne .IIQ</span>
+        <span class="fmt-chip pink">MP4 / MOV / MKV / MTS / BRAW / INSV / R3D</span>
         <span class="fmt-chip">SD / SDXC / CFexpress / XQD / MicroSD</span>
       </div>
     </section>
@@ -1264,16 +1264,16 @@
             <div class="compat-head-left">
               <span class="compat-tag">📁 Định dạng tệp hỗ trợ</span>
               <h3>Định dạng nào cứu được &amp; không cứu được?</h3>
-              <p class="compat-short">JPG, RAW (NEF/ARW/CR3/RAF/DNG), MP4/MOV/MKV, tài liệu qua Show Files...</p>
+              <p class="compat-short">20+ chuẩn RAW (NEF/ARW/CR3/RAF/PEF/SRW/X3F/3FR/IIQ) &amp; Video/Cinema (MP4/MOV/MXF/MTS/BRAW/INSV/R3D)...</p>
             </div>
             <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
           </summary>
           <div class="compat-body">
             <ul>
-              <li>• <strong>Ảnh &amp; RAW cứu sâu (Deep Scan + xem trước):</strong> <code>.JPG/.JPEG</code>, <code>.NEF/.NRW</code>, <code>.ARW/.SR2</code>, <code>.CR3/.CR2</code>, <code>.RAF</code>, <code>.RW2</code>, <code>.ORF</code>, <code>.DNG</code>, <code>.PEF</code>, <code>.HEIC</code> (iPhone), <code>.PNG</code>, <code>.GIF</code>, <code>.PDF</code>.</li>
-              <li>• <strong>Video &amp; Sửa lỗi mất <code>moov atom</code>:</strong> Quét cứu <code>.MP4</code>, <code>.MOV</code>, <code>.MKV</code>, <code>.WEBM</code>, <code>.AVI</code>; tab <strong>Sửa Video</strong> phục chế clip 4K <code>H.264 / H.265 / MP4V</code> + âm thanh <code>AAC/PCM</code> bằng 1 video mẫu cùng máy.</li>
-              <li>• <strong>Tài liệu &amp; Tệp khác (qua <code>Show Files</code>):</strong> Khi bảng thư mục còn đọc được (<code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code>, <code>HFS+</code>, <code>APFS</code>, <code>ext4</code>), app vớt nguyên tên cả <code>.DOCX</code>, <code>.XLSX</code>, <code>.PSD</code>, <code>.ZIP/.RAR</code>, <code>.MP3/.WAV</code>, <code>.MTS</code>...</li>
-              <li>• <strong>Không cứu bằng Deep Scan thô khi đã Format sạch bảng FS:</strong> <code>.R3D</code> (RED), <code>.BRAW</code> (Blackmagic), <code>.CRM/.MXF</code> (Canon Cinema), <code>.INSV</code> (Insta360), <code>.3FR/.IIQ</code> (Hasselblad/Phase One), <code>N-RAW</code>, hoặc file nén/văn bản phân mảnh.</li>
+              <li>• <strong>Ảnh &amp; RAW cứu sâu (Deep Scan + xem trước):</strong> <code>.JPG/.JPEG</code>, <code>.NEF/.NRW</code> (Nikon), <code>.ARW/.SR2</code> (Sony), <code>.CR3/.CR2</code> (Canon), <code>.RAF</code> (Fuji), <code>.RW2</code> (Pana), <code>.ORF</code> (Oly), <code>.PEF</code> (Pentax), <code>.SRW</code> (Samsung), <code>.X3F</code> (Sigma), <code>.3FR</code> (Hasselblad), <code>.IIQ</code> (Phase One), <code>.GPR</code> (GoPro), <code>.DNG</code>, <code>.HEIC</code>, <code>.PNG</code>, <code>.GIF</code>, <code>.PDF</code>.</li>
+              <li>• <strong>Video, ActionCam &amp; Cinema cứu được bằng Deep Scan:</strong> <code>.MP4</code>, <code>.MOV</code>, <code>.MKV</code>, <code>.WEBM</code>, <code>.AVI</code>, <code>.MTS/.M2TS</code> (AVCHD), <code>.MXF</code> (Sony/Canon Cinema), <code>.INSV</code> (Insta360), <code>.BRAW</code> (Blackmagic), <code>.CRM</code> (Canon Cinema RAW), <code>.NEV</code> (Nikon N-RAW), <code>.R3D</code> (RED). Tab <strong>Sửa Video</strong> tái tạo clip 4K mất <code>moov atom</code> (<code>H.264/H.265/MP4V</code> + <code>AAC/PCM</code>) bằng 1 video mẫu cùng máy.</li>
+              <li>• <strong>Tài liệu &amp; Tệp khác (qua <code>Show Files</code>):</strong> Khi bảng thư mục còn đọc được (<code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code>, <code>HFS+</code>, <code>APFS</code>, <code>ext4</code>), app vớt nguyên tên cả <code>.DOCX</code>, <code>.XLSX</code>, <code>.PSD</code>, <code>.ZIP/.RAR</code>, <code>.MP3/.WAV</code>...</li>
+              <li>• <strong>Trường hợp khó / không phục hồi trọn vẹn:</strong> Video quay phân mảnh nặng xen kẽ nhiều file phụ khi đã mất sạch bảng FAT, hoặc tệp lưu trên phân vùng đã chạy <code>TRIM / SD-ERASE</code>.</li>
             </ul>
           </div>
         </details>
@@ -1282,20 +1282,24 @@
           <summary class="compat-summary">
             <div class="compat-head-left">
               <span class="compat-tag">📷 Máy ảnh, Flycam &amp; Máy quay</span>
-              <h3>Mẫu máy nào cứu được &amp; máy nào KHÔNG cứu được?</h3>
-              <p class="compat-short">Cứu tốt Nikon/Canon/Sony/Fuji/DJI/GoPro; cảnh báo các dòng xả TRIM &amp; máy Cinema...</p>
+              <h3>Mẫu máy nào cứu được &amp; trường hợp Format nào mất trắng?</h3>
+              <p class="compat-short">Phân loại theo SD-ERASE / TRIM (Sony, Cinema), Low-Level / Full Format (Canon, Sony, Nikon, Lumix) &amp; thẻ nhớ...</p>
             </div>
             <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
           </summary>
           <div class="compat-body">
             <ul>
-              <li>• <strong>Máy ảnh &amp; Flycam cứu tốt (tự nhận EXIF chia thư mục):</strong> <strong>Nikon</strong> (<code>Z5/Z6/Z7/Z8/Z9</code>, D-series), <strong>Sony Alpha</strong> (<code>A6000–A7/A9/FX</code> khi xóa nhầm hoặc lỗi thẻ), <strong>Canon EOS/R</strong>, <strong>Fujifilm</strong> (<code>X/GFX</code>), <strong>Panasonic Lumix</strong>, <strong>Olympus / OM System</strong>, <strong>Pentax</strong>, <strong>Leica</strong>, <strong>DJI Flycam / Osmo</strong>, <strong>GoPro</strong>.</li>
-              <li>• <strong>Các mẫu máy quay / máy ảnh KHÔNG thể cứu sau khi Format trong máy (do xả TRIM / Low-Level Format):</strong>
-                <br>– <strong>Sony đời mới</strong> (<code>A7S III</code>, <code>A7 IV</code>, <code>A7R V</code>, <code>FX3</code>, <code>FX30</code>, <code>FX6</code>, <code>ZV-E1</code>) khi bấm <em>Format</em> trong menu máy → máy phát lệnh <code>SD Erase / TRIM</code> xả trắng chip về byte <code>00</code>.
-                <br>– <strong>Canon EOS R / Cinema</strong> (<code>R5</code>, <code>R5 C</code>, <code>R6 II</code>, <code>C70</code>, <code>C200</code>) khi tích chọn <em>Low-Level Format</em>, hoặc <strong>Nikon</strong> (<code>Z6 III</code>, <code>Z8</code>, <code>Z9</code>) khi format thẻ <code>CFexpress Type B / XQD</code> bật TRIM.
-              </li>
-              <li>• <strong>Máy quay định dạng độc quyền / phân mảnh nặng (chỉ vớt được nếu chưa format, còn bảng FS):</strong> <strong>RED</strong> (<code>Komodo</code>, <code>V-Raptor</code> <code>.R3D</code>), <strong>ARRI</strong> (<code>Alexa</code>), <strong>Blackmagic</strong> (<code>Pocket 4K/6K</code> <code>.BRAW</code>), <strong>Insta360</strong> (<code>.INSV</code>), máy quay <strong>AVCHD</strong> (<code>.MTS</code>), <strong>Hasselblad / Phase One</strong>, và <strong>Camera hành trình / CCTV / Bodycam</strong> ghi đè vòng lặp hoặc mã hóa theo máy.</li>
-              <li>• <strong>Điện thoại iPhone / Android:</strong> Không quét trực tiếp bộ nhớ trong qua cáp MTP/PTP; với Android chỉ cứu được nếu rút thẻ <strong>microSD không mã hóa</strong> gắn qua đầu đọc thẻ.</li>
+              <li>• <strong>1. Nhóm gửi lệnh <code>SD-ERASE / TRIM</code> ngay ở chế độ Format thường (nguy hiểm nhất):</strong>
+                <br>– <strong>Sony Alpha &amp; FX:</strong> Một số dòng như <strong>Sony A7 III</strong> khi dùng với thẻ SanDisk/Sony đời mới có thể phát lệnh <code>SD-ERASE</code> ngay khi Format bình thường → chip điều khiển xóa bảng ánh xạ logic (trả về toàn <code>00</code> / <code>FF</code>), phần mềm thông thường không quét được (chỉ có hy vọng ở phòng Lab <em>Chip-off</em>).
+                <br>– <strong>Cinema / Máy quay chuyên dụng dùng CFexpress / SSD:</strong> <strong>RED, ARRI, Blackmagic, Sony FX3 / FX6 / FX9, Canon C70 / C80 / C300</strong> thường kích hoạt <code>TRIM / Secure Erase</code> phần cứng hoặc <em>Full Initialization</em> để đảm bảo tốc độ ghi bitrate cao. <em>(Nếu chỉ xóa nhầm file hoặc lỗi bảng FS mà chưa Format, DIPRecover vớt được các chuẩn .MXF, .BRAW, .CRM, .R3D).</em></li>
+              <li>• <strong>2. Nhóm có tùy chọn Full Format / Low-Level Format (bấm nhầm nút là xóa sạch từng sector về <code>00</code>):</strong>
+                <br>– <strong>Canon DSLR &amp; EOS R-Series</strong> (<code>R3, R5, R6, R6 II, R7, R8, R10, RP, 6D, 5D Mark IV, 70D...</code>): Bỏ tích <code>[Low-level format]</code> thì chỉ Quick Format (cứu được); nhưng nếu nhấn nút Thùng rác/INFO tích chọn vào ô đó → xóa trắng 100%, phòng lab cũng bó tay.
+                <br>– <strong>Sony thế hệ mới</strong> (<code>A7 IV, A7R V, ZV-E1, ZV-E10 II, ZV-1M2, A6700...</code>): Trong <em>Shooting → Media → Format</em>, nếu nhấn nút <strong>Delete (Thùng rác)</strong> chuyển từ <em>Quick Formatting</em> sang <em>Full Formatting</em> → xóa trắng từng sector (kể cả hủy giữa chừng thì đoạn đã chạy qua cũng mất trắng).
+                <br>– <strong>Nikon Flagship</strong> (<code>Z8, Z9</code> trên thẻ CFexpress) &amp; <strong>Panasonic Lumix</strong> (<code>DC-GH6, DC-G95</code> trên CFexpress): Cho phép chọn <em>Full / Low-Level Format</em> → không cứu được nếu chạy chế độ này (còn trên thẻ SD thường hoặc các dòng <code>D850, Z7 II, Z fc</code> chỉ Quick Format nên vẫn cứu được).</li>
+              <li>• <strong>3. Yếu tố nằm ở CHÍNH THẺ NHỚ &amp; nhóm máy an toàn hơn:</strong>
+                <br>– Thẻ đời mới hỗ trợ <code>SD-ERASE / TRIM</code> (như nhiều dòng <em>SanDisk Extreme Pro, Sony Tough, Lexar</em>) tự chạy <em>garbage collection</em> dọn trắng dữ liệu khi nhận lệnh xóa mà thẻ vẫn còn cắm điện — cùng 1 dòng máy nhưng thẻ cũ có thể cứu được, thẻ mới lại mất sạch.
+                <br>– <strong>Nhóm an toàn hơn (mặc định Quick Format):</strong> Đa số <strong>Fujifilm</strong> (<code>X-T5, X-H2, X-S20, X100VI</code>), <strong>Nikon phổ thông/tầm trung</strong> (<code>D850, Z fc, Z7 II</code>), <strong>Pentax, Olympus, DJI, GoPro, Insta360</strong> khi chưa chụp đè tỷ lệ cứu bằng DIPRecover rất cao.</li>
+              <li>• <strong>4. Điện thoại iPhone / Android:</strong> Không quét trực tiếp bộ nhớ trong qua cáp MTP/PTP; với Android cần tháo thẻ <strong>microSD không mã hóa</strong> cắm qua đầu đọc thẻ vào máy tính.</li>
             </ul>
           </div>
         </details>
