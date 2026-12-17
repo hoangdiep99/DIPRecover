@@ -601,22 +601,57 @@
 
     .golden-rules-list li strong { color: #fde68a; }
 
-    /* Compatibility & Format Matrix */
+    /* Compatibility & Format Matrix (Collapsible Accordion Cards) */
+    .compat-toolbar {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .compat-toolbar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .btn-compat-all {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-compat-all:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+    }
+
     .compat-grid {
-      margin-top: 20px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 18px;
+      gap: 14px;
+      align-items: start;
     }
 
     .compat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+
+    .compat-card[open] {
+      border-color: rgba(148, 163, 184, 0.35);
     }
 
     .compat-card.compat-fmt { border-top: 3px solid #38bdf8; }
@@ -624,14 +659,36 @@
     .compat-card.compat-cardtype { border-top: 3px solid #10b981; }
     .compat-card.compat-enc { border-top: 3px solid #f59e0b; }
 
+    .compat-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .compat-summary::-webkit-details-marker { display: none; }
+    .compat-summary:hover { background: rgba(255, 255, 255, 0.025); }
+
+    .compat-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
     .compat-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       align-self: flex-start;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.02em;
     }
@@ -641,7 +698,51 @@
     .compat-cardtype .compat-tag { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
     .compat-enc .compat-tag { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    .compat-card h3 { font-size: 16.5px; font-weight: 800; color: #f8fafc; }
+    .compat-card h3 { font-size: 15.5px; font-weight: 800; color: #f8fafc; line-height: 1.35; }
+
+    .compat-short {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .compat-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      white-space: nowrap;
+      transition: transform 0.18s, background 0.15s;
+    }
+
+    .compat-btn .chev {
+      display: inline-block;
+      transition: transform 0.2s;
+      font-size: 11px;
+    }
+
+    .compat-btn .lbl-close { display: none; }
+    .compat-card[open] .compat-btn .lbl-open { display: none; }
+    .compat-card[open] .compat-btn .lbl-close { display: inline; }
+    .compat-card[open] .compat-btn .chev { transform: rotate(180deg); }
+    .compat-card[open] .compat-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+    }
+
+    .compat-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 14px;
+    }
 
     .compat-card ul {
       list-style: none;
@@ -665,6 +766,7 @@
 
     @media (max-width: 640px) {
       .compat-grid { grid-template-columns: 1fr; }
+      .compat-summary { flex-direction: column; align-items: flex-start; }
     }
 
     /* Support & Donate Box */
@@ -1151,50 +1253,90 @@
         </div>
       </div>
 
-      <div class="compat-grid">
-        <div class="compat-card compat-fmt">
-          <span class="compat-tag">📁 Định dạng tệp hỗ trợ</span>
-          <h3>Cái nào cứu được bằng Deep Scan &amp; Show Files?</h3>
-          <ul>
-            <li>• <strong>Ảnh &amp; RAW chuyên nghiệp (cứu sâu + xem trước tức thì):</strong> <code>.JPG/.JPEG</code>, <code>.NEF/.NRW</code>, <code>.ARW/.SR2</code>, <code>.CR3/.CR2</code>, <code>.RAF</code>, <code>.RW2</code>, <code>.ORF</code>, <code>.DNG</code>, <code>.PEF</code>, <code>.HEIC</code> (iPhone), <code>.PNG</code>, <code>.GIF</code>, <code>.PDF</code>.</li>
-            <li>• <strong>Video &amp; Phục chế mất <code>moov atom</code>:</strong> Quét cứu <code>.MP4</code>, <code>.MOV</code>, <code>.MKV</code>, <code>.WEBM</code>, <code>.AVI</code>; tab <strong>Sửa Video</strong> tái tạo được video 4K chuẩn <code>H.264</code> / <code>H.265</code> / <code>MP4V</code> + âm thanh <code>AAC/PCM</code> bằng 1 file mẫu cùng máy.</li>
-            <li>• <strong>Tài liệu &amp; Tệp khác (qua chế độ Show Files):</strong> Khi bảng thư mục còn đọc được (<code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code>, <code>HFS+</code>, <code>APFS</code>, <code>ext4</code>), app vớt nguyên tên gốc cả <code>.DOCX</code>, <code>.XLSX</code>, <code>.PSD</code>, <code>.ZIP/.RAR</code>, <code>.MP3/.WAV</code>, <code>.MTS</code>...</li>
-            <li>• <strong>Khó cứu khi mất bảng thư mục:</strong> Video quay phân mảnh xen kẽ nhiều lần sau khi format sạch, hoặc file tài liệu/nén nằm rải rác trên ổ SSD chạy TRIM.</li>
-          </ul>
-        </div>
+      <div class="compat-toolbar">
+        <span class="compat-toolbar-title">🔍 Tra cứu chi tiết theo Định dạng, Dòng máy, Thẻ nhớ &amp; Mã hóa (bấm từng mục để mở rộng):</span>
+        <button type="button" class="btn-compat-all" id="compatToggleAllBtn" onclick="toggleAllCompat()">Mở rộng tất cả</button>
+      </div>
 
-        <div class="compat-card compat-cam">
-          <span class="compat-tag">📷 Máy ảnh, Flycam &amp; Thiết bị</span>
-          <h3>Máy nào có thể cứu dữ liệu?</h3>
-          <ul>
-            <li>• <strong>Máy ảnh Mirrorless / DSLR:</strong> <strong>Nikon</strong> (<code>Z5/Z6/Z7/Z8/Z9</code>, D-series), <strong>Sony Alpha</strong> (<code>A6000–A7/A9/FX</code>), <strong>Canon EOS / R-series</strong>, <strong>Fujifilm</strong> (X/GFX), <strong>Panasonic Lumix</strong>, <strong>Olympus / OM System</strong>, <strong>Pentax</strong>, <strong>Leica</strong> (tự đọc EXIF chia thư mục theo Đời máy &amp; Ngày chụp).</li>
-            <li>• <strong>Flycam &amp; ActionCam:</strong> <strong>DJI</strong> (Mavic, Air, Mini, Avata, Osmo Action/Pocket), <strong>GoPro</strong> — hỗ trợ cứu ảnh <code>.DNG/.JPG</code> và sửa clip <code>.MP4/.MOV</code> sập nguồn giữa chừng.</li>
-            <li>• <strong>Máy tính Windows / macOS:</strong> Cứu dữ liệu trên ổ đĩa rời, phân vùng dữ liệu, thẻ nhớ gắn qua đầu đọc và file ảnh đĩa <code>.raw / .img / .dd</code>.</li>
-            <li>• <strong>Không đọc trực tiếp qua cáp điện thoại:</strong> iPhone/Android cắm cáp chỉ chạy giao thức MTP/PTP không cấp quyền sector thô; muốn cứu thẻ điện thoại Android cần <strong>tháo thẻ microSD</strong> cắm qua đầu đọc thẻ vào máy tính.</li>
-          </ul>
-        </div>
+      <div class="compat-grid" id="compatGrid">
+        <details class="compat-card compat-fmt">
+          <summary class="compat-summary">
+            <div class="compat-head-left">
+              <span class="compat-tag">📁 Định dạng tệp hỗ trợ</span>
+              <h3>Định dạng nào cứu được &amp; không cứu được?</h3>
+              <p class="compat-short">JPG, RAW (NEF/ARW/CR3/RAF/DNG), MP4/MOV/MKV, tài liệu qua Show Files...</p>
+            </div>
+            <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
+          </summary>
+          <div class="compat-body">
+            <ul>
+              <li>• <strong>Ảnh &amp; RAW cứu sâu (Deep Scan + xem trước):</strong> <code>.JPG/.JPEG</code>, <code>.NEF/.NRW</code>, <code>.ARW/.SR2</code>, <code>.CR3/.CR2</code>, <code>.RAF</code>, <code>.RW2</code>, <code>.ORF</code>, <code>.DNG</code>, <code>.PEF</code>, <code>.HEIC</code> (iPhone), <code>.PNG</code>, <code>.GIF</code>, <code>.PDF</code>.</li>
+              <li>• <strong>Video &amp; Sửa lỗi mất <code>moov atom</code>:</strong> Quét cứu <code>.MP4</code>, <code>.MOV</code>, <code>.MKV</code>, <code>.WEBM</code>, <code>.AVI</code>; tab <strong>Sửa Video</strong> phục chế clip 4K <code>H.264 / H.265 / MP4V</code> + âm thanh <code>AAC/PCM</code> bằng 1 video mẫu cùng máy.</li>
+              <li>• <strong>Tài liệu &amp; Tệp khác (qua <code>Show Files</code>):</strong> Khi bảng thư mục còn đọc được (<code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code>, <code>HFS+</code>, <code>APFS</code>, <code>ext4</code>), app vớt nguyên tên cả <code>.DOCX</code>, <code>.XLSX</code>, <code>.PSD</code>, <code>.ZIP/.RAR</code>, <code>.MP3/.WAV</code>, <code>.MTS</code>...</li>
+              <li>• <strong>Không cứu bằng Deep Scan thô khi đã Format sạch bảng FS:</strong> <code>.R3D</code> (RED), <code>.BRAW</code> (Blackmagic), <code>.CRM/.MXF</code> (Canon Cinema), <code>.INSV</code> (Insta360), <code>.3FR/.IIQ</code> (Hasselblad/Phase One), <code>N-RAW</code>, hoặc file nén/văn bản phân mảnh.</li>
+            </ul>
+          </div>
+        </details>
 
-        <div class="compat-card compat-cardtype">
-          <span class="compat-tag">💳 Loại thẻ nhớ, Ổ đĩa &amp; Hệ thống tệp</span>
-          <h3>Thẻ nào &amp; định dạng ổ nào cứu được?</h3>
-          <ul>
-            <li>• <strong>Thẻ nhớ máy ảnh &amp; USB Flash:</strong> <code>SD</code>, <code>SDHC</code>, <code>SDXC</code>, <code>microSD</code>, <code>CompactFlash (CF)</code>, <code>CFast</code>, <code>CFexpress Type A/B</code>, <code>XQD</code>, USB — hoạt động tốt nhất qua đầu đọc thẻ USB 3.0+ ổn định.</li>
-            <li>• <strong>Hệ thống tệp đọc trực tiếp (Show Files &amp; Vá Boot):</strong> <code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code> (Windows), <code>HFS+/HFSX</code> &amp; <code>APFS (không mã hóa)</code> (macOS), <code>ext2/ext3/ext4</code> (Linux/NAS/Android).</li>
-            <li>• <strong>Ổ cứng HDD gắn ngoài / gắn trong:</strong> Tỷ lệ cứu cao khi xóa nhầm hoặc Quick Format (không bật TRIM).</li>
-            <li>• <strong>Lưu ý thẻ lỗi / ổ SSD:</strong> Thẻ giả dung lượng, đầu đọc chập chờn hoặc <strong>SSD (NVMe/SATA)</strong> bật <code>TRIM</code> có thể khiến dữ liệu bị xóa trắng về <code>00</code>; nếu thẻ nhiều bad sector hãy tạo ảnh đĩa <code>.raw</code> trước khi quét.</li>
-          </ul>
-        </div>
+        <details class="compat-card compat-cam">
+          <summary class="compat-summary">
+            <div class="compat-head-left">
+              <span class="compat-tag">📷 Máy ảnh, Flycam &amp; Máy quay</span>
+              <h3>Mẫu máy nào cứu được &amp; máy nào KHÔNG cứu được?</h3>
+              <p class="compat-short">Cứu tốt Nikon/Canon/Sony/Fuji/DJI/GoPro; cảnh báo các dòng xả TRIM &amp; máy Cinema...</p>
+            </div>
+            <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
+          </summary>
+          <div class="compat-body">
+            <ul>
+              <li>• <strong>Máy ảnh &amp; Flycam cứu tốt (tự nhận EXIF chia thư mục):</strong> <strong>Nikon</strong> (<code>Z5/Z6/Z7/Z8/Z9</code>, D-series), <strong>Sony Alpha</strong> (<code>A6000–A7/A9/FX</code> khi xóa nhầm hoặc lỗi thẻ), <strong>Canon EOS/R</strong>, <strong>Fujifilm</strong> (<code>X/GFX</code>), <strong>Panasonic Lumix</strong>, <strong>Olympus / OM System</strong>, <strong>Pentax</strong>, <strong>Leica</strong>, <strong>DJI Flycam / Osmo</strong>, <strong>GoPro</strong>.</li>
+              <li>• <strong>Các mẫu máy quay / máy ảnh KHÔNG thể cứu sau khi Format trong máy (do xả TRIM / Low-Level Format):</strong>
+                <br>– <strong>Sony đời mới</strong> (<code>A7S III</code>, <code>A7 IV</code>, <code>A7R V</code>, <code>FX3</code>, <code>FX30</code>, <code>FX6</code>, <code>ZV-E1</code>) khi bấm <em>Format</em> trong menu máy → máy phát lệnh <code>SD Erase / TRIM</code> xả trắng chip về byte <code>00</code>.
+                <br>– <strong>Canon EOS R / Cinema</strong> (<code>R5</code>, <code>R5 C</code>, <code>R6 II</code>, <code>C70</code>, <code>C200</code>) khi tích chọn <em>Low-Level Format</em>, hoặc <strong>Nikon</strong> (<code>Z6 III</code>, <code>Z8</code>, <code>Z9</code>) khi format thẻ <code>CFexpress Type B / XQD</code> bật TRIM.
+              </li>
+              <li>• <strong>Máy quay định dạng độc quyền / phân mảnh nặng (chỉ vớt được nếu chưa format, còn bảng FS):</strong> <strong>RED</strong> (<code>Komodo</code>, <code>V-Raptor</code> <code>.R3D</code>), <strong>ARRI</strong> (<code>Alexa</code>), <strong>Blackmagic</strong> (<code>Pocket 4K/6K</code> <code>.BRAW</code>), <strong>Insta360</strong> (<code>.INSV</code>), máy quay <strong>AVCHD</strong> (<code>.MTS</code>), <strong>Hasselblad / Phase One</strong>, và <strong>Camera hành trình / CCTV / Bodycam</strong> ghi đè vòng lặp hoặc mã hóa theo máy.</li>
+              <li>• <strong>Điện thoại iPhone / Android:</strong> Không quét trực tiếp bộ nhớ trong qua cáp MTP/PTP; với Android chỉ cứu được nếu rút thẻ <strong>microSD không mã hóa</strong> gắn qua đầu đọc thẻ.</li>
+            </ul>
+          </div>
+        </details>
 
-        <div class="compat-card compat-enc">
-          <span class="compat-tag">🔐 Thẻ / Ổ có chức năng Mã hóa</span>
-          <h3>Thẻ hoặc ổ đĩa bị mã hóa có cứu được không?</h3>
-          <ul>
-            <li>• <strong>Bị mã hóa &amp; MẤT mật khẩu / Recovery Key → KHÔNG cứu được:</strong> Bao gồm <code>BitLocker</code> (Windows), <code>FileVault / Encrypted APFS</code> (macOS), <code>LUKS</code> (Linux), thẻ SD bật <em>Adoptable Storage</em> của Android, hoặc camera mã hóa phần cứng. Lúc này sector đọc ra toàn dữ liệu mã hóa ngẫu nhiên, không phần mềm nào dò được ảnh/video.</li>
-            <li>• <strong>Có mật khẩu mở khóa → CÓ THỂ cứu:</strong> Nếu bạn vẫn nhớ mật khẩu / Recovery Key, hãy nhập mở khóa để Windows/macOS gắn thành phân vùng đọc được (ví dụ ổ <code>D:</code> đã mở khóa BitLocker), rồi chọn đúng phân vùng đó trong DIPRecover để quét.</li>
-            <li>• <strong>Khóa <code>LOCK</code> vật lý trên thẻ SD ≠ Mã hóa:</strong> Công tắc gạt <code>LOCK</code> bên hông thẻ chỉ là <strong>chống ghi (Read-Only)</strong>, dữ liệu hoàn toàn không bị mã hóa — DIPRecover vẫn đọc và cứu bình thường <strong>100%</strong>.</li>
-            <li>• <strong>Khuyến nghị:</strong> Không bật mã hóa lên thẻ nhớ dùng cho máy ảnh sự kiện/đám cưới để tránh mất trắng khi đầu đọc lỗi hoặc quên mật khẩu.</li>
-          </ul>
-        </div>
+        <details class="compat-card compat-cardtype">
+          <summary class="compat-summary">
+            <div class="compat-head-left">
+              <span class="compat-tag">💳 Thẻ nhớ, Ổ đĩa &amp; Hệ thống tệp</span>
+              <h3>Loại thẻ nào &amp; phân vùng nào hỗ trợ?</h3>
+              <p class="compat-short">SD, SDXC, microSD, CF, CFast, CFexpress, XQD, HDD, exFAT/FAT32/NTFS/ext4/HFS+/APFS...</p>
+            </div>
+            <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
+          </summary>
+          <div class="compat-body">
+            <ul>
+              <li>• <strong>Thẻ nhớ &amp; USB Flash:</strong> <code>SD</code>, <code>SDHC</code>, <code>SDXC</code>, <code>microSD</code>, <code>CompactFlash (CF)</code>, <code>CFast</code>, <code>CFexpress Type A/B</code>, <code>XQD</code>, USB — nên dùng đầu đọc thẻ USB 3.0+ ổn định để tránh rớt kết nối giữa chừng.</li>
+              <li>• <strong>Hệ thống tệp đọc trực tiếp (Show Files &amp; Vá Boot):</strong> <code>exFAT</code>, <code>FAT32</code>, <code>NTFS</code> (Windows), <code>HFS+/HFSX</code> &amp; <code>APFS (không mã hóa)</code> (macOS), <code>ext2/ext3/ext4</code> (Linux/NAS/Android) và ảnh đĩa <code>.raw/.img/.dd</code>.</li>
+              <li>• <strong>Ổ cứng HDD gắn trong / rời:</strong> Tỷ lệ cứu cao khi xóa nhầm hoặc Quick Format (không có TRIM).</li>
+              <li>• <strong>Hạn chế trên SSD / Thẻ lỗi:</strong> Ổ <strong>SSD (NVMe/SATA)</strong> bật <code>TRIM</code> sẽ xóa trắng dữ liệu sau khi xóa/format; thẻ giả dung lượng hoặc nhiều bad sector nên chạy <strong>Smart Card Check</strong> và sao lưu ảnh <code>.raw</code> trước khi quét.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="compat-card compat-enc">
+          <summary class="compat-summary">
+            <div class="compat-head-left">
+              <span class="compat-tag">🔐 Thẻ / Ổ có chức năng Mã hóa</span>
+              <h3>Thẻ nhớ / ổ đĩa bị mã hóa có cứu được không?</h3>
+              <p class="compat-short">Mất mật khẩu BitLocker / FileVault / SD mã hóa = Không thể cứu; nút LOCK vật lý ≠ mã hóa...</p>
+            </div>
+            <span class="compat-btn"><span class="lbl-open">Xem chi tiết</span><span class="lbl-close">Thu gọn</span> <span class="chev">▾</span></span>
+          </summary>
+          <div class="compat-body">
+            <ul>
+              <li>• <strong>Bị mã hóa &amp; MẤT mật khẩu / Recovery Key → KHÔNG cứu được:</strong> Gồm <code>BitLocker</code> (Windows), <code>FileVault / Encrypted APFS</code> (macOS), <code>LUKS</code> (Linux), thẻ SD bật <em>Adoptable Storage</em> của Android, hoặc camera/ổ cứng <em>Self-Encrypting (SED)</em> khóa mật khẩu phần cứng. Toàn bộ sector thô chỉ là dữ liệu ngẫu nhiên vô nghĩa.</li>
+              <li>• <strong>Còn mật khẩu mở khóa → CÓ THỂ cứu:</strong> Nhập mật khẩu / Recovery Key để Windows hoặc macOS mở khóa thành phân vùng đọc được trước (VD mở khóa ổ <code>D:</code> BitLocker), sau đó chọn đúng phân vùng đã giải mã đó trong DIPRecover để quét.</li>
+              <li>• <strong>Nút gạt <code>LOCK</code> vật lý trên thẻ SD ≠ Mã hóa:</strong> Thanh trượt <code>LOCK</code> bên hông thẻ SD chỉ là khóa <strong>chống ghi (Read-Only)</strong>, hoàn toàn không mã hóa dữ liệu — DIPRecover vẫn đọc và cứu bình thường <strong>100%</strong>.</li>
+              <li>• <strong>Khuyến nghị cho thợ chụp/quay:</strong> Tuyệt đối không bật mã hóa lên thẻ nhớ sự kiện/cưới hỏi để tránh mất trắng khi đổi máy đọc hoặc quên khóa.</li>
+            </ul>
+          </div>
+        </details>
       </div>
 
       <div class="golden-rules-box">
@@ -1511,6 +1653,25 @@
           } catch (_) {}
         }
       });
+    });
+
+    function syncCompatToggleBtn() {
+      const cards = Array.from(document.querySelectorAll("#compatGrid details.compat-card"));
+      const btn = document.getElementById("compatToggleAllBtn");
+      if (!btn || cards.length === 0) return;
+      const allOpen = cards.every((c) => c.open);
+      btn.textContent = allOpen ? "Thu gọn tất cả" : "Mở rộng tất cả";
+    }
+
+    function toggleAllCompat() {
+      const cards = Array.from(document.querySelectorAll("#compatGrid details.compat-card"));
+      const allOpen = cards.every((c) => c.open);
+      cards.forEach((c) => { c.open = !allOpen; });
+      syncCompatToggleBtn();
+    }
+
+    document.querySelectorAll("#compatGrid details.compat-card").forEach((c) => {
+      c.addEventListener("toggle", syncCompatToggleBtn);
     });
   </script>
 </body>
